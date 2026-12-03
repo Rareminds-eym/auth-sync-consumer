@@ -7,6 +7,7 @@ import {
   syncOrg,
   syncPlan,
   syncSubscription,
+  syncTeacher,
   syncUser,
 } from '../lib/sso-sync-client';
 import type { SyncResult } from '../lib/sync-result';
@@ -167,6 +168,13 @@ export async function processSsoMessage(
           'faculty',
           () => syncFaculty(baseUrl, 'created', payload, secret),
           'Synced faculty.created'
+        );
+        break;
+      case 'teacher.created':
+        await callSync(
+          'teacher',
+          () => syncTeacher(baseUrl, 'created', payload, secret),
+          'Synced teacher.created'
         );
         break;
       case 'lte.module_completed':
