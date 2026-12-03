@@ -100,3 +100,13 @@ export function syncFaculty(
 ): Promise<SyncResult> {
   return syncEndpoint(baseUrl, '/sync/faculty', action, data, secret);
 }
+
+/** School teacher created by the bulk CSV import -> SkillPassport /sync/teacher. */
+export function syncTeacher(
+  baseUrl: string,
+  action: SsoAction,
+  data: Record<string, unknown>,
+  secret: string
+): Promise<SyncResult> {
+  return syncEndpoint(baseUrl, '/sync/teacher', action, data, secret);
+}

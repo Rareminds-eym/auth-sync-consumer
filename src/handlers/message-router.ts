@@ -58,6 +58,7 @@ export async function sortMessagesByDependency(
       case 'subscription.cancelled':
       case 'subscription.expired':
       case 'faculty.created':
+      case 'teacher.created':
       case 'lte.review_due_soon':
       case 'lte.review_overdue':
       case 'lte.review_assigned':
