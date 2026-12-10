@@ -9,6 +9,7 @@ export type SsoAction =
   | 'created'
   | 'updated'
   | 'deleted'
+  | 'email_verified'
   | 'role_changed'
   | 'status_changed'
   | 'removed'
