@@ -21,6 +21,7 @@ export type SyncEventType =
   | 'subscription.cancelled'
   | 'subscription.expired'
   | 'faculty.created'
+  | 'teacher.created'
   | 'lte.module_completed'
   | 'lte.level_completed'
   | 'lte.review_due_soon'

@@ -9,6 +9,7 @@ export type SsoAction =
   | 'created'
   | 'updated'
   | 'deleted'
+  | 'email_verified'
   | 'role_changed'
   | 'status_changed'
   | 'removed'
@@ -99,4 +100,14 @@ export function syncFaculty(
   secret: string
 ): Promise<SyncResult> {
   return syncEndpoint(baseUrl, '/sync/faculty', action, data, secret);
+}
+
+/** School teacher created by the bulk CSV import -> SkillPassport /sync/teacher. */
+export function syncTeacher(
+  baseUrl: string,
+  action: SsoAction,
+  data: Record<string, unknown>,
+  secret: string
+): Promise<SyncResult> {
+  return syncEndpoint(baseUrl, '/sync/teacher', action, data, secret);
 }

@@ -7,6 +7,7 @@ import {
   syncOrg,
   syncPlan,
   syncSubscription,
+  syncTeacher,
   syncUser,
 } from '../lib/sso-sync-client';
 import type { SyncResult } from '../lib/sync-result';
@@ -79,10 +80,19 @@ export async function processSsoMessage(
         );
         break;
       case 'user.updated':
-      case 'user.email_verified':
         await callSync(
           'user',
           () => syncUser(baseUrl, 'updated', payload, secret),
+          `Synced ${type}`
+        );
+        break;
+      case 'user.email_verified':
+        // Dedicated action: the app-side handler sets is_email_verified while
+        // preserving profile metadata (generic 'updated' would no-op on the
+        // {user_id}-only producer payload).
+        await callSync(
+          'user',
+          () => syncUser(baseUrl, 'email_verified', payload, secret),
           `Synced ${type}`
         );
         break;
@@ -167,6 +177,13 @@ export async function processSsoMessage(
           'faculty',
           () => syncFaculty(baseUrl, 'created', payload, secret),
           'Synced faculty.created'
+        );
+        break;
+      case 'teacher.created':
+        await callSync(
+          'teacher',
+          () => syncTeacher(baseUrl, 'created', payload, secret),
+          'Synced teacher.created'
         );
         break;
       case 'lte.module_completed':
