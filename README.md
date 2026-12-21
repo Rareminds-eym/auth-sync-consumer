@@ -36,7 +36,6 @@ See [`.dev.vars.example`](./.dev.vars.example) for the full template:
 
 | Var | Purpose |
 |---|---|
-| `SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY` | Local SkillPassport app DB (direct writes: `subscription_cache`) |
 | `SKILLPASSPORT_SYNC_URL` | Webhook target, e.g. `http://localhost:8788` |
 | `SYNC_API_SECRET` | Must equal SkillPassport's `INTERNAL_WEBHOOK_SECRET` — `/sync/*` rejects unauthenticated calls |
 

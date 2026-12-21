@@ -15,9 +15,6 @@ SYNC_API_SECRET="change-me"
 # Secret used to authenticate with the LTE internal sync API.
 LTE_INTERNAL_SECRET="change-me"
 
-# Local SkillPassport app DB (optional/if needed for direct access)
-# SUPABASE_URL="http://127.0.0.1:54321"
-# SUPABASE_SERVICE_ROLE_KEY="your_local_app_db_service_role_key"
 
 # ─── Required local topology ───
 # Queues do NOT deliver across separate `wrangler dev` processes.
